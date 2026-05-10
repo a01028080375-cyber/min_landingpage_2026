@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김지현 · 부장 · 대한전기엔지니어링</title>
+  <style>
+    /* 사용 색상: #1F3864(네이비) · #FFFFFF · #333333 만 사용 */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      font-size: 16px;
+      background: #fff;
+      color: #333;
+      line-height: 1.65;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ─────────────────────────── */
+    header {
+      background: #1f3864;
+      color: #fff;
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+    }
+
+    /* 플레이스홀더: 실제 사진으로 교체 가능 (아래 주석 참조) */
+    .profile-placeholder {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #333;
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 auto 1.25rem;
+    }
+
+    .profile-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      display: block;
+      margin: 0 auto 1.25rem;
+    }
+
+    /* 이름·직책·회사 — 본문의 1.5배 크기, 한 줄 표시 */
+    .name-row {
+      font-size: clamp(0.875rem, 4.5vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .name-sep {
+      font-weight: 300;
+      margin: 0 0.3rem;
+    }
+
+    .exp-badge {
+      display: inline-block;
+      margin-top: 0.65rem;
+      font-size: 0.8125rem;
+      padding: 0.25rem 0.8rem;
+      border: 1px solid #fff;
+      border-radius: 20px;
+    }
+
+    /* ── SECTION COMMON ─────────────────── */
+    section {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid #333;
+    }
+
+    .label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1f3864;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── INTRO ──────────────────────────── */
+    .intro-text {
+      font-size: 0.9375rem;
+      line-height: 1.85;
+    }
+
+    /* ── CAREER CARDS ───────────────────── */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card {
+      padding: 0.875rem 1rem;
+      border: 1px solid #333;
+      border-left: 4px solid #1f3864;
+      border-radius: 4px;
+    }
+
+    .card-year {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #1f3864;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-company {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .card-role {
+      font-size: 0.875rem;
+      margin-top: 0.1rem;
+    }
+
+    .card-summary {
+      font-size: 0.8125rem;
+      margin-top: 0.45rem;
+      line-height: 1.55;
+    }
+
+    /* ── CONTACT ────────────────────────── */
+    .contact {
+      border-bottom: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn-email {
+      background: #1f3864;
+      color: #fff;
+      border: 2px solid #1f3864;
+    }
+
+    .btn-phone {
+      background: #fff;
+      color: #1f3864;
+      border: 2px solid #1f3864;
+    }
+
+    /* ── TOAST ──────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(1rem);
+      background: #333;
+      color: #fff;
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!--
+    프로필 사진 교체 방법:
+      1. profile.jpg 를 index.html 과 같은 폴더에 저장하세요.
+      2. 아래 profile-placeholder div 를 삭제하세요.
+      3. 그 자리에 다음 태그를 붙여넣으세요:
+         <img class="profile-img" src="profile.jpg" alt="김지현 프로필 사진">
+  -->
+  <div class="profile-placeholder">김</div>
+
+  <!-- 이름·직책·회사 수정 -->
+  <div class="name-row">
+    김지현<span class="name-sep">·</span>부장<span class="name-sep">·</span>(주)대한전기엔지니어링
+  </div>
+  <span class="exp-badge">전기 엔지니어링 25년 경력</span>
+</header>
+
+<!-- 자기소개 수정 -->
+<section>
+  <p class="label">소개</p>
+  <p class="intro-text">
+    전기 엔지니어링 업계에서 25년을 걸어온 김지현 부장입니다.
+    전력 계통 설계부터 대규모 변전소 프로젝트 관리까지,
+    현장과 이론을 두루 경험한 엔지니어로서
+    현재 (주)대한전기엔지니어링 설계1팀을 이끌며
+    고품질 설계와 납기 준수를 책임지고 있습니다.
+  </p>
+</section>
+
+<!-- 경력 카드: 최신 순으로 3건 유지 -->
+<section>
+  <p class="label">경력</p>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-year">2018 – 현재</div>
+      <div class="card-company">(주)대한전기엔지니어링</div>
+      <div class="card-role">부장 · 설계1팀장</div>
+      <div class="card-summary">154kV 변전소 신설·증설 프로젝트 총괄, 연간 수주 규모 300억 원 이상 관리</div>
+    </div>
+
+    <div class="card">
+      <div class="card-year">2008 – 2018</div>
+      <div class="card-company">(주)한국전력기술</div>
+      <div class="card-role">차장 · 계통설계부</div>
+      <div class="card-summary">고압 배전 계통 설계 및 시뮬레이션, 국내외 변전소 20여 건 준공 참여</div>
+    </div>
+
+    <div class="card">
+      <div class="card-year">2001 – 2008</div>
+      <div class="card-company">(주)동양엔지니어링</div>
+      <div class="card-role">과장 · 전력설비팀</div>
+      <div class="card-summary">산업단지 수배전 설비 설계·감리, 전기기술사 취득 후 사내 교육 강사 겸임</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 연락처: 이메일·전화번호를 실제 정보로 교체하세요 -->
+<section class="contact">
+  <a class="btn btn-email" href="mailto:jihyun.kim@example.com">이메일 보내기</a>
+  <button class="btn btn-phone" onclick="copyPhone()">전화 걸기 &nbsp;·&nbsp; 010-1234-5678</button>
+</section>
+
+<div class="toast" id="toast">전화번호가 복사되었습니다</div>
+
+<script>
+  function copyPhone() {
+    var phone = '010-1234-5678'; // 실제 전화번호로 교체
+
+    function showToast() {
+      var el = document.getElementById('toast');
+      el.classList.add('visible');
+      setTimeout(function () { el.classList.remove('visible'); }, 2200);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(phone).then(showToast).catch(fallback);
+    } else {
+      fallback();
+    }
+
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = phone;
+      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast();
+    }
+  }
+</script>
+
+</body>
+</html>
